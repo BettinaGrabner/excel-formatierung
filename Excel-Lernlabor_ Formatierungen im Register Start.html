@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-Lernlabor: Formatierungen im Register Start</title>
+<style>
+:root{
+  --green:#217346; --green-d:#185c37; --green-l:#e3f1e8; --green-m:#b9dcc6;
+  --bg:#f0f0f0; --card:#fff; --line:#d4d4d4; --text:#262626; --muted:#666;
+  --grid:#e1e1e1; --title:#e0e0e0; --rib:#d0d0d0; --rib-line:#a9a9a9;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",Calibri,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header.top{background:var(--green);color:#fff;padding:12px 20px}
+header.top h1{font-size:1.1rem;margin:0;font-weight:600}
+header.top p{margin:0;font-size:.85rem;opacity:.92}
+.wrapall{max-width:1320px;margin:0 auto;padding:16px 20px 30px}
+@media (max-width:700px){.wrapall{padding:12px}}
+button{font-family:inherit}
+
+/* ---------- Excel-Fenster ---------- */
+.xlwin{border:1px solid #9a9a9a;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 3px 14px rgba(0,0,0,.12)}
+.titlebar{background:var(--title);display:flex;align-items:center;gap:12px;padding:6px 12px;font-size:.8rem;white-space:nowrap;overflow:hidden}
+.xl{width:22px;height:22px;border-radius:4px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.autosave{display:flex;align-items:center;gap:8px}
+.sw{width:34px;height:18px;border-radius:9px;border:1.5px solid #555;position:relative;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#555}
+.qa{display:inline-flex;color:#444;border:1px solid transparent;background:transparent;border-radius:4px;padding:2px;cursor:pointer}
+.qa:hover{background:#ececec;border-color:#a0a0a0}
+.qa svg{width:18px;height:18px}
+.doc{margin-left:6px}
+.search{margin-left:auto;margin-right:auto;width:min(300px,35%);min-width:120px;background:#ededed;border:1px solid #bdbdbd;border-radius:6px;padding:3px 12px;color:#555}
+@media (max-width:700px){.search{display:none}}
+.tabs{background:var(--title);display:flex;gap:2px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs span{padding:5px 11px 4px;font-size:.82rem;white-space:nowrap;color:#262626;border-bottom:2.5px solid transparent}
+.tabs span.on{font-weight:600;border-bottom-color:var(--green)}
+.ribbon-scroll{overflow-x:auto;background:var(--rib);border-top:1px solid var(--rib-line);border-bottom:1px solid var(--rib-line)}
+.ribbon{display:flex;min-width:max-content;padding:4px 6px 0}
+.group{display:flex;flex-direction:column;padding:2px 8px 0;border-right:1px solid var(--rib-line)}
+.group:last-child{border-right:0}
+.gbody{display:flex;gap:4px;align-items:stretch;height:74px}
+.col{flex-direction:column;justify-content:space-between;padding:1px 0}
+.row{display:flex;gap:2px;align-items:center;height:32px}
+.gname{font-size:.7rem;text-align:center;color:#333;padding:3px 0}
+.sep{width:1px;height:22px;background:var(--rib-line);margin:0 3px}
+.tool{position:relative;border:1px solid transparent;background:transparent;border-radius:4px;color:#222;font-size:.76rem;display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:2px 4px;min-width:26px;height:30px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.tool:hover{background:#e9e9e9;border-color:#a0a0a0}
+.tool:focus-visible,.dd:focus-visible,.qa:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.tool[aria-pressed="true"]{background:#f4faf6;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.tool.big{flex-direction:column;height:100%;padding:3px 8px;gap:2px;min-width:50px;line-height:1.15;text-align:center}
+.tool.big svg{width:30px;height:30px}
+.tool svg{width:18px;height:18px}
+.tool .gl{font-size:.95rem}
+.car{font-style:normal;font-size:.62rem;color:#444}
+.stk{display:inline-flex;flex-direction:column;align-items:center}
+.stk .bar{width:16px;height:3.5px;margin-top:-1px}
+.blue{color:#2b6cb0}
+.split{display:inline-flex}
+.split .tool:first-child{border-radius:4px 0 0 4px;padding-right:3px}
+.split .cr{min-width:14px;padding:2px 2px;border-radius:0 4px 4px 0}
+.paste{display:flex;flex-direction:column;align-items:stretch;height:100%}
+.paste .tool{border-radius:4px}
+.paste .top{height:46px;flex-direction:column}
+.paste .top svg{width:30px;height:30px}
+.paste .lbl{height:24px;padding:0 6px}
+.dd{display:inline-flex;align-items:center;justify-content:space-between;background:#f7f7f7;border:1px solid #9a9a9a;border-radius:3px;padding:1px 6px;font-size:.76rem;height:24px;color:#222;cursor:pointer;gap:4px}
+.dd:hover{background:#fff;border-color:#555}
+.sty{justify-content:flex-start;height:24px;gap:6px;font-size:.78rem;padding:2px 6px}
+.pulse{animation:pulse 1.2s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(33,115,70,.7)}100%{box-shadow:0 0 0 14px rgba(33,115,70,0)}}
+/* Tooltip im Excel-Stil */
+#tip{position:fixed;z-index:80;display:none;max-width:260px;background:#fff;border:1px solid #9a9a9a;border-radius:4px;padding:7px 10px;font-size:.78rem;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none;animation:rise .15s ease-out}
+#tip b{display:block;margin-bottom:2px}
+/* Menüs */
+#menu{position:fixed;z-index:70;display:none;background:#fff;border:1px solid #9a9a9a;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);min-width:210px;padding:4px;max-height:70vh;overflow:auto}
+#menu .mi{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:6px 10px;font-size:.82rem;border-radius:4px;cursor:pointer;color:#222}
+#menu .mi:hover{background:var(--green-l)}
+#menu .sw2{width:14px;height:14px;border:1px solid #888;border-radius:2px;flex:none}
+#menu hr{border:0;border-top:1px solid #ddd;margin:4px 0}
+.pal{display:grid;grid-template-columns:repeat(5,24px);gap:4px;padding:6px 10px}
+.pal button{width:24px;height:24px;border:1px solid #888;border-radius:3px;cursor:pointer;padding:0}
+.pal button:hover{outline:2px solid var(--green)}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;place-items:center;z-index:90}
+.dlgbox{background:#fff;padding:16px 18px;border-radius:10px;min-width:270px;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.dlgbox h3{margin:0 0 8px;font-size:1rem}
+.dlgbox input{width:100%;padding:6px 8px;font-size:1rem;border:1px solid #9a9a9a;border-radius:4px;margin-bottom:10px}
+.dlgbox button{padding:5px 14px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-right:6px}
+.dlgbox button.p{background:var(--green);border-color:var(--green);color:#fff}
+.labbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 12px;font-size:.8rem;color:var(--muted);background:#f7f7f7;border-bottom:1px solid var(--line)}
+.reset{margin-left:auto;border:1px solid #bbb;background:#fff;color:#444;border-radius:6px;padding:3px 12px;font-size:.78rem;cursor:pointer}
+.reset:hover{border-color:var(--green);color:var(--green)}
+
+/* ---------- Karten unter dem Arbeitsblatt ---------- */
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+@media (max-width:980px){.lab{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);overflow:hidden}
+.card h2{margin:0;font-size:.95rem;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--green-d)}
+.intro{padding:14px 16px;color:var(--muted);font-size:.92rem}
+.intro p{margin:0 0 8px}.intro b{color:var(--text)}
+.exp{padding:0 16px 14px;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.exp h3{margin:14px 0 2px;font-size:1.05rem}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-top:12px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.step h4{margin:0;font-size:.82rem;color:var(--green)}
+.step p{margin:2px 0 0;font-size:.9rem}
+.show,.mark{margin-top:6px;border:1px solid var(--green);background:var(--green-l);color:var(--green-d);border-radius:6px;padding:3px 10px;font-size:.78rem;cursor:pointer}
+.show:hover,.mark:hover{background:var(--green-m)}
+.tipbox{margin-top:14px;background:var(--green-l);border-left:4px solid var(--green);padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem}
+.warn{background:#fff6e0;border-left:4px solid #e0a000;padding:8px 12px;border-radius:0 8px 8px 0;font-size:.85rem;margin-top:12px}
+.applied{margin-top:4px;font-size:.85rem;color:var(--green-d)}
+.task{margin-top:14px;border:1px dashed var(--green);border-radius:8px;padding:8px 12px;font-size:.88rem}
+.ts{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.ts.ok{color:var(--green-d);font-weight:600}
+.tasklist{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.tasklist li{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--text)}
+.tasklist .mark{margin-top:0}
+kbd{background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:.8rem}
+.chk{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px;color:var(--text)}
+.chk li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.9rem}
+.chk li::before{content:"○";color:#888;font-size:1.1rem;line-height:1.3}
+.chk li.ok::before{content:"✓";color:var(--green);font-weight:800}
+.chk li.ok{color:var(--green-d)}
+.chk li.bonus{color:var(--muted)}
+.bar2{height:8px;background:#e3e3e3;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar2 i{display:block;height:100%;background:var(--green);transition:width .4s}
+#prog{font-size:.88rem;margin-top:6px;font-weight:600;color:var(--green-d)}
+
+/* ---------- Tabelle ---------- */
+.fbar{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--rib);border-bottom:1px solid var(--rib-line);font-size:.85rem}
+.ref{width:78px;background:#fff;border:1px solid #9a9a9a;padding:2px 8px;display:flex;justify-content:space-between;border-radius:2px}
+.ref .car{align-self:center}
+.fbar .ic{color:#666;letter-spacing:6px;padding:0 6px}
+.fbar .fx{color:#444;font-style:italic;font-family:Georgia,serif;font-weight:700}
+.val{flex:1;min-width:0;background:#fff;border:1px solid #9a9a9a;padding:2px 10px;height:26px;border-radius:2px;font:inherit;font-size:.88rem}
+.val:focus{outline:2px solid var(--green);outline-offset:-1px}
+.wrap{overflow-x:auto}
+.wrap:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+table{border-collapse:collapse;font-size:.92rem;width:100%;min-width:980px;table-layout:fixed;user-select:none;-webkit-user-select:none}
+table.fp{cursor:crosshair}
+th.ch,th.rh{background:#e6e6e6;color:#444;font-weight:400;font-size:.8rem;border:1px solid #c8c8c8;padding:3px 0;text-align:center;cursor:pointer}
+th.rh{width:34px}
+th.ch.hl{background:#d2d2d2;color:var(--green-d);font-weight:600;border-bottom:2.5px solid var(--green)}
+th.rh.hl{background:#d2d2d2;color:var(--green-d);font-weight:600;border-right:2.5px solid var(--green)}
+td{border:1px solid var(--grid);padding:5px 8px;height:34px;position:relative;cursor:cell;background:#fff;white-space:nowrap;overflow:hidden;vertical-align:bottom;text-align:left}
+td.num{text-align:right}
+td.ov{overflow:visible;z-index:3}
+td.wrp{white-space:normal;word-break:break-word}
+td.inr::before{content:"";position:absolute;inset:-1px;border:0 solid var(--green);background:rgba(33,115,70,.14);pointer-events:none;z-index:1}
+td.act::before{background:transparent}
+td.eT::before{border-top-width:2px}td.eB::before{border-bottom-width:2px}td.eL::before{border-left-width:2px}td.eR::before{border-right-width:2px}
+td.hnd::after{content:"";position:absolute;right:-4px;bottom:-4px;width:6px;height:6px;background:var(--green);border:1px solid #fff;z-index:4}
+td.cp{outline:2px dashed var(--green);outline-offset:-2px}
+td.flash{animation:flash .9s ease-out}
+@keyframes flash{0%{box-shadow:inset 0 0 0 40px rgba(33,115,70,.35)}100%{box-shadow:inset 0 0 0 40px rgba(33,115,70,0)}}
+.status{display:flex;flex-wrap:wrap;gap:4px 18px;padding:7px 14px;border-top:1px solid var(--line);font-size:.8rem;color:#444;background:#f3f3f3}
+.hint{padding:8px 14px 12px;font-size:.82rem;color:var(--muted)}
+.progress{margin-bottom:12px;font-weight:600;color:var(--green-d)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tasks li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fafafa;transition:background .3s,border-color .3s}
+.tasks li.done{background:var(--green-l);border-color:var(--green)}
+.tasks h3{margin:0;font-size:.95rem;color:var(--text)}
+.tasks p{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.dot{width:30px;height:30px;border-radius:50%;background:#e4e4e4;border:2px solid #bdbdbd;display:grid;place-items:center;color:transparent;font-weight:800;font-size:1rem;transition:all .3s}
+.done .dot{background:#1e9e57;border-color:#14753f;color:#fff;box-shadow:0 0 0 5px rgba(30,158,87,.25)}
+.tasks .mark{margin-top:0}
+@media (max-width:560px){.tasks li{grid-template-columns:34px 1fr}.tasks li .mark{grid-column:2;justify-self:start}}
+.win{margin-top:14px;padding:12px 14px;background:var(--green);color:#fff;border-radius:10px;font-weight:600}
+.win button{margin-top:8px;background:#fff;color:var(--green-d);border:0;border-radius:6px;padding:5px 14px;cursor:pointer;font-weight:600}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#262626;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:all .3s;z-index:100;font-size:.9rem;max-width:90vw;text-align:center}
+#toast.show2{opacity:1;transform:translate(-50%,0)}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:95;display:none}
+.sheettabs{display:flex;align-items:center;gap:6px;background:#e6e6e6;border-top:1px solid #bdbdbd;padding:0 10px;height:30px;font-size:.8rem}
+.sheettabs .nav{color:#666;letter-spacing:4px}
+.stab{border:0;background:transparent;padding:4px 14px;font-size:.82rem;cursor:pointer;color:#333;border-bottom:3px solid transparent}
+.stab.on{background:#fff;color:var(--green-d);font-weight:600;border-bottom-color:var(--green)}
+.stab.plus{font-size:1.1rem;padding:2px 10px;border-radius:50%}
+.statusbar{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#f3f3f3;border-top:1px solid #d0d0d0;padding:4px 14px;font-size:.78rem;color:#333;flex-wrap:wrap}
+#status{display:flex;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Excel-Lernlabor: Formatieren im Register „Start“</h1>
+  <p>Probiere die Werkzeuge aus und schau zu, was in der Tabelle passiert.</p>
+</header>
+
+<div class="wrapall">
+<div class="xlwin">
+  <div class="titlebar">
+    <span class="xl">X</span>
+    <div class="autosave"><span>Automatisches Speichern</span><span class="sw"></span></div>
+    <button class="qa" type="button" data-q="save" data-tt="Speichern" aria-label="Speichern"><i data-i="save"></i></button>
+    <button class="qa" type="button" data-q="undo" data-tt="Rückgängig" aria-label="Rückgängig"><i data-i="undo"></i></button>
+    <button class="qa" type="button" data-q="redo" data-tt="Wiederholen" aria-label="Wiederholen"><i data-i="redo"></i></button>
+    <span class="doc">Mappe1 – Excel</span>
+    <div class="search">🔍&nbsp; Suchen</div>
+  </div>
+  <nav class="tabs"><span>Datei</span><span class="on">Start</span><span>Einfügen</span><span>Zeichnen</span><span>Seitenlayout</span><span>Formeln</span><span>Daten</span><span>Überprüfen</span><span>Ansicht</span><span>Hilfe</span></nav>
+
+  <div class="ribbon-scroll"><div class="ribbon" id="ribbon">
+
+    <div class="group"><div class="gbody">
+      <div class="paste">
+        <button class="tool top" type="button" data-f="paste" data-tt="Einfügen"><i data-i="paste"></i></button>
+        <button class="tool lbl" type="button" data-menu="paste" data-tt="Einfügen: Auswahl">Einfügen<em class="car">▾</em></button>
+      </div>
+      <div class="gbody col" style="height:auto;gap:0">
+        <button class="tool" type="button" data-f="cut" data-tt="Ausschneiden"><i data-i="cut"></i></button>
+        <button class="tool" type="button" data-f="copy" data-tt="Kopieren"><i data-i="copy"></i></button>
+        <button class="tool" type="button" data-f="fp" data-tt="Format übertragen" aria-pressed="false"><i data-i="brush"></i></button>
+      </div>
+    </div><div class="gname">Zwischenablage</div></div>
+
+    <div class="group"><div class="gbody col">
+      <div class="row">
+        <button class="dd" type="button" style="width:128px" data-menu="font" data-tt="Schriftart"><span id="fontName">Aptos Narrow</span><em class="car">▾</em></button>
+        <button class="dd" type="button" style="width:50px" data-menu="size" data-tt="Schriftgrad"><span id="sizeName">11</span><em class="car">▾</em></button>
+        <button class="tool" type="button" data-f="grow" data-tt="Schriftgrad vergrößern"><b class="gl">A</b><sup>^</sup></button>
+        <button class="tool" type="button" data-f="shrink" data-tt="Schriftgrad verkleinern"><span class="gl" style="font-size:.78rem">A</span><sup>˅</sup></button>
+      </div>
+      <div class="row">
+        <button class="tool" type="button" data-f="bold" aria-pressed="false" data-tt="Fett"><b class="gl">F</b></button>
+        <button class="tool" type="button" data-f="italic" aria-pressed="false" data-tt="Kursiv"><i class="gl">K</i></button>
+        <button class="tool" type="button" data-f="underline" aria-pressed="false" data-tt="Unterstrichen"><u class="gl">U</u></button>
+        <span class="sep"></span>
+        <span class="split"><button class="tool" type="button" data-f="border" aria-pressed="false" data-tt="Rahmenlinien"><i data-i="border"></i></button><button class="tool cr" type="button" data-menu="border" data-tt="Rahmenlinien: Auswahl"><em class="car">▾</em></button></span>
+        <span class="split"><button class="tool" type="button" data-f="fill" data-tt="Füllfarbe"><span class="stk"><i data-i="fill"></i><span class="bar" id="fillBar" style="background:#92d050"></span></span></button><button class="tool cr" type="button" data-menu="fill" data-tt="Füllfarbe: Auswahl"><em class="car">▾</em></button></span>
+        <span class="split"><button class="tool" type="button" data-f="fcolor" data-tt="Schriftfarbe"><span class="stk"><b class="gl">A</b><span class="bar" id="fcBar" style="background:#e00000"></span></span></button><button class="tool cr" type="button" data-menu="fcolor" data-tt="Schriftfarbe: Auswahl"><em class="car">▾</em></button></span>
+      </div>
+    </div><div class="gname">Schriftart</div></div>
+
+    <div class="group"><div class="gbody col">
+      <div class="row">
+        <button class="tool" type="button" data-f="va-t" aria-pressed="false" data-tt="Oben ausrichten"><i data-i="vt"></i></button>
+        <button class="tool" type="button" data-f="va-m" aria-pressed="false" data-tt="Zentriert ausrichten"><i data-i="vm"></i></button>
+        <button class="tool" type="button" data-f="va-b" aria-pressed="false" data-tt="Unten ausrichten"><i data-i="vb"></i></button>
+        <span class="sep"></span>
+        <button class="tool" type="button" data-f="wrap" aria-pressed="false" data-tt="Textumbruch"><i data-i="wrap"></i>Textumbruch</button>
+      </div>
+      <div class="row">
+        <button class="tool" type="button" data-f="ha-l" aria-pressed="false" data-tt="Linksbündig"><i data-i="hl"></i></button>
+        <button class="tool" type="button" data-f="ha-c" aria-pressed="false" data-tt="Zentriert"><i data-i="hc"></i></button>
+        <button class="tool" type="button" data-f="ha-r" aria-pressed="false" data-tt="Rechtsbündig"><i data-i="hr"></i></button>
+        <span class="sep"></span>
+        <button class="tool" type="button" data-f="merge" aria-pressed="false" data-tt="Verbinden und zentrieren"><i data-i="merge"></i>Verbinden und zentrieren</button>
+      </div>
+    </div><div class="gname">Ausrichtung</div></div>
+
+    <div class="group"><div class="gbody col">
+      <div class="row"><button class="dd" type="button" style="width:170px" data-menu="nf" data-tt="Zahlenformat"><span id="nfName">Standard</span><em class="car">▾</em></button></div>
+      <div class="row">
+        <button class="tool" type="button" data-f="cur" aria-pressed="false" data-tt="Buchhaltungszahlenformat"><i data-i="money"></i></button>
+        <button class="tool" type="button" data-f="pct" aria-pressed="false" data-tt="Prozentformat"><b class="gl">%</b></button>
+        <button class="tool" type="button" data-f="th" aria-pressed="false" data-tt="1000er-Trennzeichen"><b class="gl" style="font-size:.8rem">000</b></button>
+        <button class="tool" type="button" data-f="decp" data-tt="Dezimalstelle hinzufügen"><span class="gl" style="font-size:.78rem">,0→</span></button>
+        <button class="tool" type="button" data-f="decm" data-tt="Dezimalstelle löschen"><span class="gl" style="font-size:.78rem">←,0</span></button>
+      </div>
+    </div><div class="gname">Zahl</div></div>
+
+    <div class="group"><div class="gbody col" style="justify-content:center;gap:2px">
+      <button class="tool sty" type="button" data-menu="cf" data-tt="Bedingte Formatierung"><i data-i="grid" class="blue"></i>Bedingte Formatierung <em class="car">▾</em></button>
+      <button class="tool sty" type="button" data-menu="table" data-tt="Als Tabelle formatieren"><i data-i="grid" class="blue"></i>Als Tabelle formatieren <em class="car">▾</em></button>
+      <button class="tool sty" type="button" data-menu="styles" data-tt="Zellenformatvorlagen"><i data-i="grid" class="blue"></i>Zellenformatvorlagen <em class="car">▾</em></button>
+    </div><div class="gname">Formatvorlagen</div></div>
+
+    <div class="group"><div class="gbody">
+      <button class="tool big" type="button" data-menu="cells" data-tt="Zellen"><i data-i="grid" class="blue"></i>Zellen<em class="car">▾</em></button>
+    </div><div class="gname">Zellen</div></div>
+    <div class="group"><div class="gbody">
+      <button class="tool big" type="button" data-menu="edit" data-tt="Bearbeiten"><i data-i="search"></i>Bearbeiten<em class="car">▾</em></button>
+    </div><div class="gname">Bearbeiten</div></div>
+  </div></div>
+
+  <div class="labbar">
+    <span>Alle Werkzeuge funktionieren: Erst Zellen markieren, dann ein Werkzeug anklicken. Mit ↶ oben links machst du Schritte rückgängig.</span>
+    <button class="reset" type="button" id="reset">↺ Alles zurücksetzen</button>
+  </div>
+
+  <div class="fbar"><div class="ref"><span id="ref">A3</span><em class="car">▾</em></div><span class="ic">✕ ✓</span><span class="fx">fx</span><input class="val" id="val" autocomplete="off" spellcheck="false" aria-label="Bearbeitungsleiste"></div>
+  <div class="wrap" tabindex="0" aria-label="Arbeitsblatt"><table id="sheet" aria-label="Beispieltabelle"></table></div>
+  <div class="sheettabs"><span class="nav">◂ ▸</span><button class="stab on" type="button">Tabelle1</button><button class="stab plus" type="button" aria-label="Blatt einfügen">+</button></div>
+  <div class="statusbar"><span>Bereit</span><span id="status"></span><span>▭ ▤ ▥ &nbsp; − ▬▬●▬▬ + &nbsp; 100 %</span></div>
+  <div class="hint">Markieren: Zellen mit gedrückter Maustaste ziehen, Umschalt + Klick oder auf Spalten- und Zeilenköpfe klicken (Pfeiltasten gehen auch). Inhalt ändern: Zelle markieren und lostippen oder in die Bearbeitungsleiste schreiben. Rechnen mit <kbd>=SUMME(B3:B6)</kbd>.</div>
+</div>
+
+<div class="lab">
+  <section class="card" id="auftrag">
+    <h2>Aufgaben</h2>
+    <div class="intro">
+      <div class="progress"><span id="prog">Fortschritt: 0 von 5 Aufgaben erledigt</span><div class="bar2"><i id="barfill" style="width:0"></i></div></div>
+      <ol class="tasks" id="tasks"></ol>
+      <div id="win" class="win" hidden>🎉 Gratulation! Du hast alle Excel-Aufgaben erfolgreich gelöst.<br><button id="restart" type="button">Übung neu starten</button></div>
+    </div>
+  </section>
+  <section class="card" id="explain" aria-live="polite">
+    <h2>Was passiert da gerade?</h2>
+    <div id="expBody" class="intro"></div>
+  </section>
+</div>
+</div>
+<canvas id="conf"></canvas>
+<div id="toast" role="status"></div>
+<div id="tip" role="tooltip"></div>
+<div id="menu" role="menu"></div>
+<div id="dlg"></div>
+
+<script>
+const ICONS={
+ save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+ undo:'<path d="M9 6 4 11l5 5"/><path d="M4 11h10a5 5 0 0 1 0 10h-3"/>',
+ redo:'<path d="m15 6 5 5-5 5"/><path d="M20 11H10a5 5 0 0 0 0 10h3"/>',
+ paste:'<rect x="5" y="5" width="14" height="16" rx="1.500"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>',
+ cut:'<circle cx="7" cy="17" r="2.500"/><circle cx="17" cy="17" r="2.500"/><path d="M8.500 15 17 4M15.500 15 7 4"/>',
+ copy:'<rect x="8" y="8" width="11" height="12" rx="1"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/>',
+ brush:'<rect x="5" y="3" width="12" height="5" rx="1"/><path d="M17 5h2v6h-8v3"/><rect x="9.500" y="14" width="3" height="7" rx="1"/>',
+ border:'<rect x="4" y="4" width="16" height="16" stroke-dasharray="2 2"/><path d="M12 4v16M4 12h16" stroke-dasharray="2 2"/>',
+ fill:'<path d="m5 12 7-7 7 7-6 6a2 2 0 0 1-2.800 0z"/><path d="m12 5-3-2"/><path d="M20 14c1.500 2 2 2.800 2 3.800a2 2 0 0 1-4 0c0-1 .5-1.800 2-3.800z" fill="currentColor"/>',
+ vt:'<path d="M4 5h16M8 9h8M8 13h8"/>', vm:'<path d="M8 7h8M4 12h16M8 17h8"/>', vb:'<path d="M8 11h8M8 15h8M4 19h16"/>',
+ wrap:'<path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4"/><path d="m15 15-3 3 3 3M4 18h4"/>',
+ hl:'<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>', hc:'<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>', hr:'<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+ merge:'<rect x="3" y="6" width="18" height="12"/><path d="M7 12h10M7 12l2.500-2.500M7 12l2.500 2.500M17 12l-2.500-2.500M17 12l-2.500 2.500"/>',
+ money:'<rect x="3" y="6" width="15" height="10" rx="1"/><circle cx="10.500" cy="11" r="2.300"/><circle cx="18" cy="16" r="3.500" fill="#d0d0d0"/><path d="M18 14.500v3"/>',
+ grid:'<rect x="4" y="4" width="16" height="16"/><path d="M4 9h16M4 14h16M10 4v16"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>'
+};
+document.querySelectorAll("i[data-i]").forEach(el=>{
+  el.style.display="inline-flex";
+  el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+ICONS[el.dataset.i]+'</svg>';
+});
+
+
+/* ---------- Erklärungen wie in Excel (Tooltips) ---------- */
+const DESC={
+ "Speichern":"Speichert die Arbeitsmappe. Im Lernlabor ist das nicht nötig.",
+ "Rückgängig":"Macht die letzte Änderung rückgängig (Strg+Z).",
+ "Wiederholen":"Stellt die zuletzt rückgängig gemachte Änderung wieder her (Strg+Y).",
+ "Einfügen":"Fügt den Inhalt der Zwischenablage an der markierten Stelle ein (Strg+V).",
+ "Einfügen: Auswahl":"Öffnet die Einfügeoptionen: alles, nur Werte oder nur Formatierung.",
+ "Ausschneiden":"Entfernt die Auswahl und legt sie in der Zwischenablage ab. Beim Einfügen verschwindet sie am alten Ort (Strg+X).",
+ "Kopieren":"Legt eine Kopie der Auswahl in der Zwischenablage ab, damit du sie an anderer Stelle einfügen kannst (Strg+C).",
+ "Format übertragen":"Kopiert das Aussehen einer Zelle (Schrift, Farbe, Rahmen) und überträgt es auf andere Zellen. Der Inhalt bleibt unverändert.",
+ "Schriftart":"Ändert die Schriftart des Texts, zum Beispiel Arial oder Times New Roman.",
+ "Schriftgrad":"Ändert die Größe des Texts.",
+ "Schriftgrad vergrößern":"Vergrößert den Text um eine Stufe.",
+ "Schriftgrad verkleinern":"Verkleinert den Text um eine Stufe.",
+ "Fett":"Macht den Text der markierten Zellen dicker und auffälliger (Strg+2).",
+ "Kursiv":"Stellt den Text schräg dar.",
+ "Unterstrichen":"Unterstreicht den Text.",
+ "Rahmenlinien":"Zeichnet Linien um die markierten Zellen. So wird die Tabelle klar abgegrenzt.",
+ "Rahmenlinien: Auswahl":"Öffnet weitere Rahmen: außen, unten, oben oder kein Rahmen.",
+ "Füllfarbe":"Färbt den Hintergrund der markierten Zellen ein. Die Farbe unter dem Eimer wird verwendet.",
+ "Füllfarbe: Auswahl":"Öffnet die Farbauswahl für die Füllfarbe.",
+ "Schriftfarbe":"Ändert die Farbe des Texts, nicht die des Hintergrunds.",
+ "Schriftfarbe: Auswahl":"Öffnet die Farbauswahl für die Schriftfarbe.",
+ "Oben ausrichten":"Setzt den Text an den oberen Rand der Zelle.",
+ "Zentriert ausrichten":"Setzt den Text senkrecht in die Mitte der Zelle.",
+ "Unten ausrichten":"Setzt den Text an den unteren Rand der Zelle.",
+ "Textumbruch":"Bricht langen Text in mehrere Zeilen um, damit man ihn ganz in der Zelle lesen kann.",
+ "Linksbündig":"Setzt den Inhalt an den linken Rand der Zelle.",
+ "Zentriert":"Setzt den Inhalt waagerecht in die Mitte der Zelle.",
+ "Rechtsbündig":"Setzt den Inhalt an den rechten Rand der Zelle.",
+ "Verbinden und zentrieren":"Macht aus mehreren Zellen in einer Zeile eine einzige und setzt den Text in die Mitte. Ein zweiter Klick hebt es wieder auf.",
+ "Zahlenformat":"Legt fest, wie der Wert angezeigt wird, zum Beispiel als Zahl, Währung oder Prozentwert.",
+ "Buchhaltungszahlenformat":"Zeigt Zahlen als Geldbetrag an, zum Beispiel 1,50 €.",
+ "Prozentformat":"Zeigt den Wert als Prozent an. Aus 0,25 wird 25 %.",
+ "1000er-Trennzeichen":"Setzt bei großen Zahlen einen Punkt als Tausendertrenner, zum Beispiel 1.000,00.",
+ "Dezimalstelle hinzufügen":"Zeigt mehr Nachkommastellen an. Aus 0,5 wird 0,50.",
+ "Dezimalstelle löschen":"Zeigt weniger Nachkommastellen an. Aus 0,50 wird 0,5.",
+ "Bedingte Formatierung":"Hebt Zellen automatisch hervor, wenn sie eine Bedingung erfüllen, zum Beispiel alle Werte über 100.",
+ "Als Tabelle formatieren":"Gibt einem Zellbereich mit einem Klick ein fertiges Tabellendesign mit Kopfzeile und Streifen.",
+ "Zellenformatvorlagen":"Wendet fertige Formatvorlagen an, zum Beispiel „Gut“, „Schlecht“ oder „Überschrift 1“.",
+ "Zellen":"Fügt Zeilen ein, löscht Zeilen oder ändert die Zeilenhöhe.",
+ "Bearbeiten":"Hier findest du AutoSumme (Σ), Löschen sowie Sortieren."
+};
+
+/* ---------- Daten und Zustand ---------- */
+const NC=10, SIZES=[8,9,10,11,12,14,16,18,20,24,28,36];
+const FONTS=["Aptos Narrow","Arial","Calibri","Times New Roman","Courier New","Comic Sans MS","Verdana"];
+const FAM={"Times New Roman":"serif","Courier New":"monospace","Aptos Narrow":"'Arial Narrow',sans-serif"};
+const COLORS=["#ffffff","#d9d9d9","#ffc7ce","#ffeb9c","#c6efce","#9bc2e6","#92d050","#ffff00","#ffc000","#ff0000","#00b050","#217346","#0070c0","#7030a0","#000000"];
+const NFN={std:"Standard",num:"Zahl",cur:"Währung",pct:"Prozent"};
+const pad=a=>a.concat(Array(NC-a.length).fill(""));
+const mkRow=a=>({h:0,m:null,c:pad(a).map(v=>({v,s:{}}))});
+const blankRow=()=>mkRow([]);
+/* Ausgangstabelle: Umsatz = Menge × Preis, Summen als echte Formeln */
+function initRows(){
+  const R=[["Umsatz der Schülerfirma – 1. Quartal"],["Produkt","Menge","Preis","Umsatz"],["Notizblock",40,1.5],["Kugelschreiber",120,0.8],["Textmarker",55,1.2],["Ordner",25,3.5],["Summe"]].map(mkRow);
+  while(R.length<22)R.push(blankRow());
+  for(let r=2;r<=5;r++){R[r].c[3].f="=B"+(r+1)+"*C"+(r+1);R[r].c[2].s={nf:"num",dec:2}}
+  for(let r=2;r<=6;r++)R[r].c[3].s={nf:"num",dec:2};
+  R[6].c[1].f="=SUMME(B3:B6)";R[6].c[3].f="=SUMME(D3:D6)";
+  return R;
+}
+let rows=initRows(), cf=[], hist=[], fut=[], clip=null, clipR=null, fp=null, extra=[];
+let fillC="#92d050", fcC="#e00000";
+let A={r:2,c:0}, F={r:2,c:0}, drag=null, curTool=null, editRC=null, editOrig="";
+const box=document.getElementById("expBody"), val=document.getElementById("val"), sheet=document.getElementById("sheet");
+
+const ACT_TT={paste:"Einfügen",cut:"Ausschneiden",copy:"Kopieren",fp:"Format übertragen",font:"Schriftart",size:"Schriftgrad",grow:"Schriftgrad vergrößern",shrink:"Schriftgrad verkleinern",
+ bold:"Fett",italic:"Kursiv",underline:"Unterstrichen",border:"Rahmenlinien",fill:"Füllfarbe",fcolor:"Schriftfarbe","va-t":"Oben ausrichten","va-m":"Zentriert ausrichten","va-b":"Unten ausrichten",
+ wrap:"Textumbruch","ha-l":"Linksbündig","ha-c":"Zentriert","ha-r":"Rechtsbündig",merge:"Verbinden und zentrieren",nf:"Zahlenformat",cur:"Buchhaltungszahlenformat",pct:"Prozentformat",
+ th:"1000er-Trennzeichen",decp:"Dezimalstelle hinzufügen",decm:"Dezimalstelle löschen",cf:"Bedingte Formatierung",table:"Als Tabelle formatieren",styles:"Zellenformatvorlagen",
+ rowsop:"Zellen",sum:"Bearbeiten",sort:"Bearbeiten",clear:"Bearbeiten"};
+
+const INFO={
+ bold:{t:"Fett",
+  where:"Register <b>Start</b> → Gruppe <b>Schriftart</b> → Symbol <b>F</b> (links in der unteren Zeile, vor K und U).",
+  what:"Der Text wird dicker dargestellt. So hebst du Wichtiges hervor, zum Beispiel Überschriften oder Summen.",
+  res:"Der Text in allen <b>markierten Zellen</b> ist jetzt fett. Waren schon alle fett, schaltet der Klick Fett wieder aus.",
+  tip:"Tastenkürzel: <kbd>Strg</kbd> + <kbd>2</kbd>"},
+ fill:{t:"Füllfarbe",
+  where:"Register <b>Start</b> → Gruppe <b>Schriftart</b> → Symbol <b>Farbeimer</b>. Ein Klick nutzt die Farbe unter dem Eimer, der kleine Pfeil daneben öffnet die Farbauswahl.",
+  what:"Der Hintergrund der markierten Zellen bekommt eine Farbe. Das macht Bereiche auf einen Blick erkennbar.",
+  res:"Die markierten Zellen haben jetzt einen <b>farbigen Hintergrund</b>.",
+  tip:"Nicht verwechseln: Das <b>A</b> mit rotem Balken daneben färbt die Schrift, nicht den Hintergrund. Im Pfeil-Menü entfernt „Keine Füllung“ die Farbe wieder."},
+ border:{t:"Rahmenlinien",
+  where:"Register <b>Start</b> → Gruppe <b>Schriftart</b> → Symbol mit <b>Gitter</b>. Der Pfeil daneben öffnet weitere Rahmen (außen, unten, oben, kein Rahmen).",
+  what:"Excel zeichnet echte Linien um die Zellen. Die grauen Gitternetzlinien im Hintergrund werden nämlich nicht mitgedruckt, Rahmen schon.",
+  res:"Um alle markierten Zellen laufen jetzt <b>schwarze Rahmenlinien</b>.",
+  tip:"Der Rahmen gilt nur für markierte Zellen. Ein zweiter Klick nimmt „Alle Rahmenlinien“ wieder weg."},
+ cur:{t:"Währungsformat",
+  where:"Register <b>Start</b> → Gruppe <b>Zahl</b> → Symbol <b>Geldschein mit Münze</b> („Buchhaltungszahlenformat“).",
+  what:"Zahlen werden als Geldbetrag angezeigt, mit Komma, zwei Nachkommastellen und Euro-Zeichen.",
+  res:"Alle markierten <b>Zahlen</b> stehen jetzt als Beträge wie <b>1,50 €</b> da. Text in markierten Zellen bleibt unverändert.",
+  tip:"Der Wert in der Zelle bleibt gleich. Schau in die Bearbeitungsleiste: Dort steht weiter 1,5. Nur die Anzeige ändert sich. Ist dein Fenster schmal, siehst du nur eine Schaltfläche „Zahl“. Klicke darauf, dann klappen die Werkzeuge auf."},
+ merge:{t:"Verbinden und zentrieren",
+  where:"Register <b>Start</b> → Gruppe <b>Ausrichtung</b> → Schaltfläche <b>Verbinden und zentrieren</b> (rechts in der unteren Zeile).",
+  what:"Mehrere nebeneinanderliegende Zellen werden zu einer großen Zelle zusammengefasst. Der Text steht dann in der Mitte.",
+  res:"Die markierten Zellen sind jetzt <b>eine große Zelle</b>. Der Text steht in der Mitte.",
+  tip:"Nutze das nur für Überschriften, denn in Datentabellen macht verbinden das Sortieren schwierig. Ist dein Fenster schmal, siehst du nur „Ausrichtung“. Klicke darauf, dann klappt die Gruppe auf."},
+ sum:{t:"AutoSumme",
+  where:"Register <b>Start</b> → Gruppe <b>Bearbeiten</b> → Symbol <b>Σ</b> (AutoSumme). Im Menü wählst du Summe, Mittelwert, Anzahl, Max oder Min.",
+  what:"Excel schreibt eine Formel in die Zelle unter den markierten Zahlen und rechnet automatisch. Ändert sich eine Zahl, rechnet Excel neu.",
+  res:"Unter den markierten Zahlen steht jetzt eine <b>Formel</b>. Klicke die Zelle an: In der Bearbeitungsleiste siehst du die Formel, in der Zelle das Ergebnis.",
+  tip:"Probiere es aus: Ändere eine Zahl in der Tabelle (Zelle markieren und lostippen) und beobachte die Summe."}
+};
+/* Die 5 Aufgaben (Bereiche als Zeile/Spalte, 0-basiert) */
+const TASKS=[
+ {k:"bold",title:"Fett formatieren",desc:"Markiere A7:D7 und formatiere die Summenzeile fett.",r:[6,0,6,3],tool:"Fett",ok:"Die Summenzeile ist fett."},
+ {k:"fill",title:"Füllfarbe anwenden",desc:"Markiere A2:D2 und hinterlege die Kopfzeile mit einer Farbe.",r:[1,0,1,3],tool:"Füllfarbe",ok:"Die Kopfzeile hat eine Hintergrundfarbe."},
+ {k:"border",title:"Rahmen setzen",desc:"Markiere A2:D7 und füge Rahmenlinien hinzu.",r:[1,0,6,3],tool:"Rahmenlinien",ok:"Die Tabelle hat Rahmenlinien."},
+ {k:"cur",title:"Währungsformat anwenden",desc:"Markiere C3:D7 und formatiere die Werte als Euro-Währung.",r:[2,2,6,3],tool:"Buchhaltungszahlenformat",ok:"Preise und Umsätze stehen in Euro."},
+ {k:"merge",title:"Verbinden und zentrieren",desc:"Markiere A1:D1 und verbinde die Zellen anschließend zentriert.",r:[0,0,0,3],tool:"Verbinden und zentrieren",ok:"Die Überschrift ist verbunden und zentriert."}
+];
+const TASK={};TASKS.forEach(t=>TASK[t.k]={r1:t.r[0],c1:t.r[1],r2:t.r[2],c2:t.r[3],short:t.desc,tool:t.tool});
+
+/* ---------- Rechnen und Anzeigen ---------- */
+function cv(r,c,d=0){const x=rows[r]&&rows[r].c[c];if(!x)return "";return x.f?evalF(x.f,d):x.v}
+function evalF(f,d){
+  if(d>4)return "#ZIRKEL!";
+  const t=f.trim(), col=x=>x.toUpperCase().charCodeAt(0)-65, rd=x=>Math.round(x*1e10)/1e10;
+  let m=/^=\s*([A-J])(\d+)\s*([*+\-\/])\s*([A-J])(\d+)$/i.exec(t);
+  if(m){
+    const a=cv(+m[2]-1,col(m[1]),d+1),b=cv(+m[5]-1,col(m[4]),d+1);
+    if(typeof a!=="number"||typeof b!=="number")return "#WERT!";
+    if(m[3]==="/"&&b===0)return "#DIV/0!";
+    return rd(m[3]==="*"?a*b:m[3]==="+"?a+b:m[3]==="-"?a-b:a/b);
+  }
+  m=/^=\s*(SUMME|MITTELWERT|MIN|MAX|ANZAHL)\(\s*([A-J])(\d+)\s*:\s*([A-J])(\d+)\s*\)$/i.exec(t);
+  if(!m)return "#NAME?";
+  const c1=col(m[2]),c2=col(m[4]),r1=+m[3]-1,r2=+m[5]-1,v=[];
+  for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const x=cv(r,c,d+1);if(typeof x==="number")v.push(x)}
+  const fn=m[1].toUpperCase();
+  if(fn==="ANZAHL")return v.length;
+  if(!v.length)return fn==="SUMME"?0:"#DIV/0!";
+  if(fn==="SUMME")return rd(v.reduce((a,b)=>a+b,0));
+  if(fn==="MITTELWERT")return rd(v.reduce((a,b)=>a+b,0)/v.length);
+  return fn==="MIN"?Math.min(...v):Math.max(...v);
+}
+const fmtN=(v,d,g)=>v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:g});
+function decimals(s,v){
+  if(s.dec!=null)return s.dec;
+  const nf=s.nf||"std"; if(nf==="cur"||nf==="num")return 2; if(nf==="pct")return 0;
+  const t=String(Math.round(v*1e10)/1e10), i=t.indexOf("."); return i<0?0:t.length-i-1;
+}
+function disp(r,c){
+  const s=rows[r].c[c].s, v=cv(r,c); if(typeof v!=="number")return String(v);
+  const d=decimals(s,v), nf=s.nf||"std";
+  if(nf==="pct")return fmtN(v*100,d,false)+" %";
+  if(nf==="cur")return fmtN(v,d,true)+" €";
+  return fmtN(v,d,nf==="num"&&!!s.th);
+}
+const addr=(r,c)=>L[c]+(r+1), L="ABCDEFGHIJ".split("");
+const rlabel=R=>(R.r1===R.r2&&R.c1===R.c2)?addr(R.r1,R.c1):addr(R.r1,R.c1)+":"+addr(R.r2,R.c2);
+const cells=R=>{const o=[];for(let r=R.r1;r<=R.r2;r++)for(let c=R.c1;c<=R.c2;c++)o.push([r,c]);return o};
+const cellText=x=>x.f||(typeof x.v==="number"?String(x.v).replace(".",","):x.v);
+
+function css(s,row){
+  let o="";
+  if(s.b)o+="font-weight:700;"; if(s.i)o+="font-style:italic;"; if(s.u)o+="text-decoration:underline;";
+  if(s.fc)o+="color:"+s.fc+";"; if(s.bg)o+="background:"+s.bg+";";
+  if(s.fs)o+="font-size:"+(s.fs/11*.92).toFixed(3)+"rem;";
+  if(s.ff)o+="font-family:'"+s.ff+"',"+(FAM[s.ff]||"sans-serif")+";";
+  if(s.ha)o+="text-align:"+{l:"left",c:"center",r:"right"}[s.ha]+";";
+  if(s.va)o+="vertical-align:"+{t:"top",m:"middle",b:"bottom"}[s.va]+";";
+  if(s.bd)for(const k of s.bd)o+="border-"+{t:"top",b:"bottom",l:"left",r:"right"}[k]+":1.5px solid #111;";
+  if(row.h)o+="height:"+row.h+"px;";
+  return o;
+}
+function cfStyle(r,c){
+  const v=cv(r,c); if(typeof v!=="number")return "";
+  let o="";
+  for(const x of cf){
+    if(r<x.r1||r>x.r2||c<x.c1||c>x.c2)continue;
+    if(x.t==="gt"&&v>x.val)o+="background:#ffc7ce;color:#9c0006;";
+    else if(x.t==="lt"&&v<x.val)o+="background:#ffeb9c;color:#9c5700;";
+    else if(x.t==="bar"){let mx=0;for(let rr=x.r1;rr<=x.r2;rr++)for(let cc=x.c1;cc<=x.c2;cc++){const q=cv(rr,cc);if(typeof q==="number")mx=Math.max(mx,q)}
+      const p=mx>0?Math.max(0,v/mx*100).toFixed(0):0;o+=`background:linear-gradient(90deg,#63be7b ${p}%,transparent ${p}%);`}
+  }
+  return o;
+}
+
+/* ---------- Markierung ---------- */
+function rng(){
+  let r1=Math.min(A.r,F.r),r2=Math.max(A.r,F.r),c1=Math.min(A.c,F.c),c2=Math.max(A.c,F.c),ch=true;
+  while(ch){ch=false;
+    for(let r=r1;r<=r2;r++){const m=rows[r].m;
+      if(m&&m.c2>=c1&&m.c1<=c2){if(m.c1<c1){c1=m.c1;ch=true}if(m.c2>c2){c2=m.c2;ch=true}}}}
+  return {r1,c1,r2,c2};
+}
+function clampSel(){const n=rows.length-1;A.r=Math.min(A.r,n);F.r=Math.min(F.r,n)}
+/* Strg-Auswahl: weitere Bereiche zusätzlich zum aktiven Bereich */
+const allR=()=>[...extra,rng()];
+const selCells=()=>{const seen=new Set(),o=[];allR().forEach(R=>cells(R).forEach(([r,c])=>{const k=r+","+c;if(!seen.has(k)){seen.add(k);o.push([r,c])}}));return o};
+const selLabel=()=>allR().map(rlabel).join("; ");
+const okAll=(text,on=true)=>({done:true,on,text,label:selLabel(),ids:new Set(selCells().map(([r,c])=>r+","+c))});
+const visC=(r,c)=>{const m=rows[r].m;return(m&&c>=m.c1&&c<=m.c2)?m.c1:c};
+
+/* ---------- Anzeige ---------- */
+function render(flash){
+  clampSel();
+  const RL=allR(), R=RL[RL.length-1], ac=visC(A.r,A.c), cs=selCells();
+  const hC=new Set(),hR=new Set();
+  RL.forEach(q=>{for(let c=q.c1;c<=q.c2;c++)hC.add(c);for(let r=q.r1;r<=q.r2;r++)hR.add(r)});
+  let h="<colgroup><col style='width:40px'><col style='width:150px'>"+"<col style='width:88px'>".repeat(NC-1)+"</colgroup><tr><th class='rh' data-all='1'></th>";
+  L.forEach((l,i)=>h+=`<th class="ch${hC.has(i)?" hl":""}" data-col="${i}">${l}</th>`);
+  h+="</tr>";
+  rows.forEach((row,r)=>{
+    const m=row.m;
+    h+=`<tr><th class="rh${hR.has(r)?" hl":""}" data-row="${r}">${r+1}</th>`;
+    for(let c=0;c<NC;c++){
+      if(m&&c>m.c1&&c<=m.c2)continue;
+      const x=row.c[c], s=x.s, span=(m&&c===m.c1)?m.c2-m.c1+1:1, e=c+span-1, id=r+","+c, v=cv(r,c), cls=[];
+      if(typeof v==="number")cls.push("num");
+      if(s.w)cls.push("wrp");
+      else if(v!==""&&typeof v!=="number"&&e+1<NC&&cv(r,e+1)===""&&!(m&&e+1<=m.c2))cls.push("ov");
+      RL.forEach((q,qi)=>{
+        if(r>=q.r1&&r<=q.r2&&e>=q.c1&&c<=q.c2){
+          cls.push("inr");
+          if(r===q.r1)cls.push("eT"); if(r===q.r2)cls.push("eB");
+          if(c<=q.c1)cls.push("eL"); if(e>=q.c2)cls.push("eR");
+          if(qi===RL.length-1&&r===q.r2&&e>=q.c2)cls.push("hnd");
+        }
+      });
+      if(r===A.r&&c<=ac&&ac<=e)cls.push("act");
+      if(clipR&&r>=clipR.r1&&r<=clipR.r2&&e>=clipR.c1&&c<=clipR.c2)cls.push("cp");
+      if(flash&&flash.has(id))cls.push("flash");
+      h+=`<td data-r="${r}" data-c="${c}"${span>1?` colspan="${span}"`:""} class="${cls.join(" ")}" style="${css(s,row)}${cfStyle(r,c)}">${disp(r,c)}</td>`;
+    }
+    h+="</tr>";
+  });
+  sheet.innerHTML=h; sheet.className=fp?"fp":"";
+  document.getElementById("ref").textContent=RL.length>1?addr(A.r,ac):rlabel(R);
+  if(document.activeElement!==val)val.value=cellText(rows[A.r].c[ac]);
+  const s0=rows[A.r].c[ac].s;
+  document.getElementById("fontName").textContent=s0.ff||"Aptos Narrow";
+  document.getElementById("sizeName").textContent=s0.fs||11;
+  document.getElementById("nfName").textContent=NFN[s0.nf||"std"];
+  document.getElementById("fillBar").style.background=fillC;
+  document.getElementById("fcBar").style.background=fcC;
+  const all=f=>cs.every(([r,c])=>f(rows[r].c[c].s));
+  const nl=cs.filter(([r,c])=>typeof cv(r,c)==="number").map(([r,c])=>rows[r].c[c].s), mm=rows[R.r1].m;
+  const P={bold:all(s=>s.b),italic:all(s=>s.i),underline:all(s=>s.u),wrap:all(s=>s.w),
+    "ha-l":all(s=>s.ha==="l"),"ha-c":all(s=>s.ha==="c"),"ha-r":all(s=>s.ha==="r"),
+    "va-t":all(s=>s.va==="t"),"va-m":all(s=>s.va==="m"),"va-b":all(s=>s.va==="b"),
+    border:all(s=>(s.bd||"").length===4),fp:!!fp,
+    merge:!!(R.r1===R.r2&&mm&&mm.c1<=R.c1&&mm.c2>=R.c2),
+    cur:nl.length>0&&nl.every(s=>s.nf==="cur"),pct:nl.length>0&&nl.every(s=>s.nf==="pct"),
+    th:nl.length>0&&nl.every(s=>s.nf==="num"&&s.th)};
+  document.querySelectorAll(".tool[data-f]").forEach(b=>b.setAttribute("aria-pressed",String(!!P[b.dataset.f])));
+  const nv=cs.map(([r,c])=>cv(r,c)).filter(v=>typeof v==="number"), sm=nv.reduce((a,b)=>a+b,0);
+  document.getElementById("status").innerHTML=nv.length>1?`<span>Mittelwert: ${fmtN(sm/nv.length,2,true)}</span><span>Anzahl: ${nv.length}</span><span>Summe: ${fmtN(sm,2,true)}</span>`:"";
+  checkTasks();
+}
+
+/* ---------- Automatische Aufgabenerkennung ---------- */
+let prevDone={}, allShown=false, toastT;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show2");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show2"),2800)}
+function buildTasks(){
+  document.getElementById("tasks").innerHTML=TASKS.map((t,i)=>`<li data-k="${t.k}"><span class="dot">✓</span><div><h3>Aufgabe ${i+1}: ${t.title}</h3><p>${t.desc}</p></div><button class="mark" data-m="${t.k}" type="button">Bereich markieren</button></li>`).join("");
+}
+function checkTasks(){
+  const fr=t=>rows.findIndex(r=>r.c[0].v===t), h=fr("Produkt"), su=fr("Summe"), res={}, ok=h>=1&&su>h;
+  const every=(r1,r2,c1,c2,f)=>{for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(!f(rows[r].c[c].s,r,c))return false;return true};
+  res.bold=ok&&every(su,su,0,3,s=>s.b);
+  res.fill=ok&&every(h,h,0,3,s=>!!s.bg&&s.bg!=="#ffffff");
+  res.border=ok&&every(h,su,0,3,s=>(s.bd||"").length===4);
+  const nn=ok?cells({r1:h+1,c1:2,r2:su,c2:3}).filter(([r,c])=>typeof cv(r,c)==="number").length:0;
+  res.cur=ok&&nn>0&&every(h+1,su,2,3,(s,r,c)=>typeof cv(r,c)!=="number"||s.nf==="cur");
+  const tr=ok?rows[h-1]:null;
+  res.merge=!!(tr&&tr.m&&tr.m.c1===0&&tr.m.c2===3&&tr.c[0].s.ha==="c");
+  let n=0;const fresh=[];
+  TASKS.forEach((t,i)=>{
+    const d=!!res[t.k];if(d)n++;
+    const li=document.querySelector('#tasks li[data-k="'+t.k+'"]');if(li)li.classList.toggle("done",d);
+    if(d&&!prevDone[t.k])fresh.push("✅ Aufgabe "+(i+1)+" erledigt: "+t.ok);
+    prevDone[t.k]=d;
+  });
+  document.getElementById("prog").textContent="Fortschritt: "+n+" von "+TASKS.length+" Aufgaben erledigt";
+  document.getElementById("barfill").style.width=(n/TASKS.length*100)+"%";
+  document.getElementById("win").hidden=n<TASKS.length;
+  if(n===TASKS.length&&!allShown){allShown=true;toast("🎉 Gratulation! Du hast alle Excel-Aufgaben erfolgreich gelöst.");confetti()}
+  else if(fresh.length&&n<TASKS.length)toast(fresh[fresh.length-1]);
+  if(n<TASKS.length)allShown=false;
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=document.getElementById("conf"),x=cv.getContext("2d"),cols=["#217346","#92d050","#ffc000","#0070c0","#ff5a5f","#7030a0"];
+  cv.width=innerWidth;cv.height=innerHeight;cv.style.display="block";
+  const P=[...Array(170)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let t=0;
+  (function f(){x.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});
+    if(++t<200)requestAnimationFrame(f);else{x.clearRect(0,0,cv.width,cv.height);cv.style.display="none"}})();
+}
+
+/* ---------- Änderungen, Rückgängig ---------- */
+const snap=()=>JSON.stringify({rows,cf});
+function mutate(fn){const b=snap(),r=fn();if(snap()!==b){hist.push(b);if(hist.length>80)hist.shift();fut=[]}return r}
+function restore(j){const o=JSON.parse(j);rows=o.rows;cf=o.cf;render()}
+function undo(){if(!hist.length)return;fut.push(snap());restore(hist.pop())}
+function redo(){if(!fut.length)return;hist.push(snap());restore(fut.pop())}
+const okR=(R,text,on=true)=>({done:true,on,text,label:rlabel(R),ids:new Set(cells(R).map(([r,c])=>r+","+c))});
+const NONUM={done:false,msg:"Im markierten Bereich stehen keine Zahlen, deshalb ändert sich nichts. Markiere Zellen mit Zahlen, zum Beispiel C3 bis D6."};
+const SINGLE=["merge","paste","sort","sum","rowsop","cf","table"];
+const NOMULTI="Dieser Befehl kann bei Mehrfachmarkierungen (Strg) nicht verwendet werden. Markiere einen zusammenhängenden Bereich.";
+function run(k,fn){
+  if(extra.length&&SINGLE.includes(k)){explain(k,{done:false,msg:NOMULTI});return}
+  explain(k,mutate(fn)||{done:false});
+}
+function ensureRows(n){while(rows.length<n)rows.push(blankRow())}
+
+/* ---------- Werkzeuge ---------- */
+function bool(k){const cs=selCells(),all=cs.every(([r,c])=>rows[r].c[c].s[k]);cs.forEach(([r,c])=>{const s=rows[r].c[c].s;all?delete s[k]:s[k]=true});return okAll("",!all)}
+function prop(k,v){const cs=selCells(),all=cs.every(([r,c])=>rows[r].c[c].s[k]===v);cs.forEach(([r,c])=>{const s=rows[r].c[c].s;all?delete s[k]:s[k]=v});return okAll("",!all)}
+function setP(k,v,text){selCells().forEach(([r,c])=>rows[r].c[c].s[k]=v);return okAll(text)}
+function clrP(k,text){selCells().forEach(([r,c])=>delete rows[r].c[c].s[k]);return okAll(text,false)}
+function sizeStep(up){
+  selCells().forEach(([r,c])=>{const s=rows[r].c[c].s,cur=s.fs||11;
+    s.fs=up?(SIZES.find(x=>x>cur)||cur):([...SIZES].reverse().find(x=>x<cur)||cur)});
+  return okAll("Der Schriftgrad ist jetzt "+(rows[A.r].c[visC(A.r,A.c)].s.fs||11));
+}
+function bdr(mode){
+  const cs=selCells();
+  const add=(r,c,f)=>{const s=rows[r].c[visC(r,c)].s;s.bd=[...new Set((s.bd||"")+f)].join("")};
+  if(mode==="none"){cs.forEach(([r,c])=>delete rows[r].c[c].s.bd);return okAll("Rahmenlinien entfernt",false)}
+  if(mode==="all"){const all=cs.every(([r,c])=>(rows[r].c[c].s.bd||"").length===4);cs.forEach(([r,c])=>{const s=rows[r].c[c].s;all?delete s.bd:s.bd="tblr"});return okAll("",!all)}
+  allR().forEach(R=>cells(R).forEach(([r,c])=>{
+    if(mode==="outer"){if(r===R.r1)add(r,c,"t");if(r===R.r2)add(r,c,"b");if(c===R.c1)add(r,c,"l");if(c===R.c2)add(r,c,"r")}
+    if(mode==="bottom"&&r===R.r2)add(r,c,"b");
+    if(mode==="top"&&r===R.r1)add(r,c,"t");
+  }));
+  return okAll({outer:"Rahmen um den markierten Bereich",bottom:"Untere Rahmenlinie",top:"Obere Rahmenlinie"}[mode]);
+}
+function merge(){
+  const R=rng();
+  if(R.r1!==R.r2)return{done:false,msg:"Hier verbindest du Zellen in einer Zeile nebeneinander. Markiere zum Beispiel A1 bis D1."};
+  const row=rows[R.r1],m=row.m;
+  if(m&&m.c1<=R.c2&&m.c2>=R.c1){row.m=null;A={r:R.r1,c:m.c1};F={r:R.r1,c:m.c2};return okR(R,"Der Zellverbund ist aufgehoben.",false)}
+  if(R.c1===R.c2)return{done:false,msg:"Markiere mindestens zwei Zellen nebeneinander, die du verbinden willst."};
+  let lost=false;
+  for(let c=R.c1+1;c<=R.c2;c++){const x=row.c[c];if(x.v!==""||x.f)lost=true;x.v="";delete x.f}
+  row.m={c1:R.c1,c2:R.c2};row.c[R.c1].s.ha="c";A={r:R.r1,c:R.c1};F={r:R.r1,c:R.c1};
+  const o=okR(R,"");
+  if(lost)o.msg="Achtung: Verbinden behält nur den Inhalt der ersten Zelle. Die anderen Werte wurden gelöscht (Excel warnt dich vorher). Mit „Alles zurücksetzen“ oder Rückgängig holst du sie zurück.";
+  return o;
+}
+const numSel=()=>selCells().filter(([r,c])=>typeof cv(r,c)==="number");
+function nfTog(nf,text){
+  const l=numSel();if(!l.length)return NONUM;
+  const all=l.every(([r,c])=>rows[r].c[c].s.nf===nf);
+  l.forEach(([r,c])=>{const s=rows[r].c[c].s;delete s.dec;delete s.th;if(all)delete s.nf;else s.nf=nf});
+  const o=okAll(text,!all);
+  if(!all&&nf==="cur"&&l.some(([r,c])=>c===1))o.msg="Achtung: Auch die Menge ist jetzt ein Euro-Betrag. Das passt nicht, denn 40 Stück sind keine 40 €. Markiere nur Preise und Umsätze.";
+  return o;
+}
+function nfSet(nf){
+  const l=numSel();if(!l.length)return NONUM;
+  l.forEach(([r,c])=>{const s=rows[r].c[c].s;delete s.dec;delete s.th;if(nf==="std")delete s.nf;else s.nf=nf});
+  return okAll("Zahlenformat: "+NFN[nf]);
+}
+function thousand(){
+  const l=numSel();if(!l.length)return NONUM;
+  const all=l.every(([r,c])=>{const s=rows[r].c[c].s;return s.nf==="num"&&s.th});
+  l.forEach(([r,c])=>{const s=rows[r].c[c].s;delete s.dec;if(all){delete s.nf;delete s.th}else{s.nf="num";s.th=true}});
+  return okAll("Zahlen mit Tausenderpunkt und zwei Nachkommastellen",!all);
+}
+function dec(add){
+  const l=numSel();if(!l.length)return NONUM;
+  l.forEach(([r,c])=>{const s=rows[r].c[c].s;s.dec=Math.max(0,Math.min(10,decimals(s,cv(r,c))+(add?1:-1)))});
+  return okAll(add?"Eine Nachkommastelle mehr":"Eine Nachkommastelle weniger");
+}
+/* Zwischenablage */
+const clone=o=>JSON.parse(JSON.stringify(o));
+function copy(cut){
+  const R=rng();clipR=R;
+  clip={cut,r1:R.r1,c1:R.c1,cells:[...Array(R.r2-R.r1+1)].map((_,i)=>[...Array(R.c2-R.c1+1)].map((_,j)=>clone(rows[R.r1+i].c[R.c1+j])))};
+  return {done:false,info:(cut?"Ausgeschnitten":"Kopiert")+": <b>"+rlabel(R)+"</b>. Die gestrichelte Linie zeigt den Bereich. Markiere jetzt eine Zielzelle und klicke auf <b>Einfügen</b>."};
+}
+function paste(mode){
+  if(!clip)return{done:false,msg:"Die Zwischenablage ist leer. Markiere Zellen und klicke zuerst auf Kopieren oder Ausschneiden."};
+  const R=rng(),h=clip.cells.length,w=clip.cells[0].length;
+  ensureRows(R.r1+h);
+  for(let i=0;i<h;i++)for(let j=0;j<w;j++){
+    const r=R.r1+i,c=R.c1+j;if(c>=NC)continue;
+    const src=clip.cells[i][j],d=rows[r].c[c];
+    if(mode!=="fmt"){
+      if(src.f)d.f=clip.cut?src.f:src.f.replace(/([A-J])(\d+)/gi,(m,a,n)=>{const cc=a.toUpperCase().charCodeAt(0)-65+(c-clip.c1-j);return(cc<0||cc>NC-1)?"#BEZUG!":String.fromCharCode(65+cc)+(+n+(r-clip.r1-i))});
+      else delete d.f;
+      d.v=src.v;
+    }
+    if(mode!=="val")d.s=clone(src.s);
+  }
+  if(clip.cut){const S=clipR;cells(S).forEach(([r,c])=>{const d=rows[r].c[c];d.v="";delete d.f;d.s={}});clip=null;clipR=null}
+  const T={r1:R.r1,c1:R.c1,r2:R.r1+h-1,c2:Math.min(R.c1+w-1,NC-1)};A={r:T.r1,c:T.c1};F={r:T.r2,c:T.c2};
+  return okR(T,"Eingefügt ab "+addr(T.r1,T.c1));
+}
+function clearOp(kind){
+  const cs=selCells(),label=selLabel();
+  cs.forEach(([r,c])=>{const x=rows[r].c[c];
+    if(kind!=="fmt"){x.v="";delete x.f}
+    if(kind!=="val"){x.s={};rows[r].m=null}});
+  const o=okAll({val:"Inhalte gelöscht",fmt:"Formate gelöscht",all:"Alles gelöscht"}[kind],false);o.label=label;return o;
+}
+/* Formatvorlagen */
+function tableStyle(hd,band){
+  const R=rng();
+  if(R.r1===R.r2)return{done:false,msg:"Markiere mindestens zwei Zeilen, zum Beispiel A2 bis D6. Die oberste Zeile wird zur Kopfzeile."};
+  cells(R).forEach(([r,c])=>{const s=rows[r].c[c].s;delete s.bg;delete s.fc;delete s.b;
+    if(r===R.r1){s.bg=hd;s.fc="#ffffff";s.b=true}else if((r-R.r1)%2===1)s.bg=band});
+  return okR(R,"Tabellenformat angewendet. Die oberste markierte Zeile ist die Kopfzeile.");
+}
+function cellStyle(o,text){
+  selCells().forEach(([r,c])=>{rows[r].c[c].s=Object.assign({},o)});
+  return okAll(text);
+}
+function cfAdd(t,v){
+  const R=rng();
+  if(!cells(R).some(([r,c])=>typeof cv(r,c)==="number"))return NONUM;
+  cf.push({r1:R.r1,c1:R.c1,r2:R.r2,c2:R.c2,t,val:v});
+  return okR(R,t==="gt"?"Zahlen über "+v+" sind rot hervorgehoben.":t==="lt"?"Zahlen unter "+v+" sind gelb hervorgehoben.":"Die Datenbalken zeigen die Größe der Zahlen. Der längste Balken ist der größte Wert.");
+}
+function cfClear(){
+  const R=rng(),n=cf.length;
+  cf=cf.filter(x=>!(x.r1<=R.r2&&x.r2>=R.r1&&x.c1<=R.c2&&x.c2>=R.c1));
+  return n!==cf.length?okR(R,"Regeln gelöscht",false):{done:false,msg:"Im markierten Bereich gibt es keine Regeln."};
+}
+/* Zellen und Bearbeiten */
+function insRows(){
+  const R=rng(),n=R.r2-R.r1+1;
+  for(let i=0;i<n;i++)rows.splice(R.r1,0,blankRow());
+  cf.forEach(x=>{if(x.r1>=R.r1)x.r1+=n;if(x.r2>=R.r1)x.r2+=n});
+  const T={r1:R.r1,c1:0,r2:R.r1+n-1,c2:NC-1};A={r:T.r1,c:0};F={r:T.r2,c:NC-1};
+  return okR(T,"Oberhalb wurde "+(n>1?n+" leere Zeilen":"eine leere Zeile")+" eingefügt.");
+}
+function delRows(){
+  const R=rng(),n=R.r2-R.r1+1;
+  if(n>=rows.length)return{done:false,msg:"Die Tabelle braucht mindestens eine Zeile."};
+  const label=rlabel(R);
+  rows.splice(R.r1,n);
+  cf=cf.filter(x=>x.r2<R.r1||x.r1>R.r2);cf.forEach(x=>{if(x.r1>R.r2){x.r1-=n;x.r2-=n}});
+  A={r:Math.min(R.r1,rows.length-1),c:0};F={r:A.r,c:NC-1};
+  return {done:true,on:false,text:"Die Zeilen wurden gelöscht, die Zeilen darunter rücken nach oben.",label};
+}
+function rowH(grow){
+  const R=rng();
+  for(let r=R.r1;r<=R.r2;r++){const h=rows[r].h||34;rows[r].h=grow?Math.min(120,h+16):0}
+  return okR(R,grow?"Die Zeilen sind höher. Jetzt siehst du, was Oben, Mitte und Unten ausrichten bewirkt.":"Zeilenhöhe zurückgesetzt",grow);
+}
+function autoFn(fn){
+  const R=rng();let n=0,tr=R.r2+1;
+  for(let c=R.c1;c<=R.c2;c++){
+    if(!cells({r1:R.r1,c1:c,r2:R.r2,c2:c}).some(([r,cc])=>typeof cv(r,cc)==="number"))continue;
+    ensureRows(tr+1);const x=rows[tr].c[c];
+    x.f="="+fn+"("+L[c]+(R.r1+1)+":"+L[c]+(R.r2+1)+")";x.v="";n++;
+  }
+  if(!n)return{done:false,msg:"Markiere zuerst die Zahlen, die du berechnen willst, zum Beispiel B3 bis B6."};
+  const T={r1:tr,c1:R.c1,r2:tr,c2:R.c2};A={r:tr,c:R.c1};F={r:tr,c:R.c2};
+  const o=okR(R,"");o.text=fn+" steht jetzt in "+rlabel(T)+".";return o;
+}
+function sortRows(asc){
+  const R=rng();
+  if(R.r1===R.r2)return{done:false,msg:"Markiere mehrere Zeilen, die sortiert werden sollen, zum Beispiel A3 bis D6. Die Spalte der aktiven Zelle bestimmt die Reihenfolge."};
+  const col=Math.min(Math.max(A.c,R.c1),R.c2);
+  const part=rows.slice(R.r1,R.r2+1).map((row,i)=>({row,v:cv(R.r1+i,col)}));
+  part.sort((a,b)=>{
+    const ea=a.v==="",eb=b.v==="";if(ea||eb)return ea===eb?0:ea?1:-1;
+    let d;if(typeof a.v==="number"&&typeof b.v==="number")d=a.v-b.v;
+    else if(typeof a.v==="number")d=-1;else if(typeof b.v==="number")d=1;
+    else d=String(a.v).localeCompare(String(b.v),"de");
+    return asc?d:-d});
+  rows.splice(R.r1,part.length,...part.map(p=>p.row));
+  return okR(R,"Sortiert nach Spalte "+L[col]+(asc?" aufsteigend (A bis Z, klein bis groß).":" absteigend (Z bis A, groß bis klein)."));
+}
+
+const ACTS={
+ cut:()=>copy(true), copy:()=>copy(false), paste:()=>paste("all"),
+ fp:()=>{if(fp){fp=null;return{done:false,info:"Format übertragen ist ausgeschaltet."}}
+   fp=clone(rows[A.r].c[visC(A.r,A.c)].s);
+   return{done:false,info:"Der Pinsel ist aktiv und hat das Format von <b>"+addr(A.r,visC(A.r,A.c))+"</b> aufgenommen. Klicke oder ziehe jetzt über die Zellen, die dieses Format bekommen sollen."}},
+ grow:()=>sizeStep(true), shrink:()=>sizeStep(false),
+ bold:()=>bool("b"), italic:()=>bool("i"), underline:()=>bool("u"), wrap:()=>bool("w"),
+ border:()=>bdr("all"),
+ fill:()=>setP("bg",fillC,"Füllfarbe angewendet"), fcolor:()=>setP("fc",fcC,"Schriftfarbe angewendet"),
+ "va-t":()=>prop("va","t"),"va-m":()=>prop("va","m"),"va-b":()=>prop("va","b"),
+ "ha-l":()=>prop("ha","l"),"ha-c":()=>prop("ha","c"),"ha-r":()=>prop("ha","r"),
+ merge:merge,
+ cur:()=>nfTog("cur","Beträge mit Euro-Zeichen"), pct:()=>nfTog("pct","Prozentwerte"), th:thousand,
+ decp:()=>dec(true), decm:()=>dec(false)
+};
+function act(k){
+  if(!ACTS[k])return;
+  if(k==="fp"||k==="cut"||k==="copy"){
+    if(extra.length&&k!=="fp"){explain(k,{done:false,msg:NOMULTI});return}
+    explain(k,ACTS[k]());return}
+  run(k,ACTS[k]);
+}
+
+/* ---------- Menüs und Dialog ---------- */
+const menuEl=document.getElementById("menu");
+function closeMenu(){menuEl.style.display="none"}
+function openMenu(btn,items){
+  hideTip();menuEl.innerHTML="";
+  items.forEach(it=>{
+    if(it.sep){menuEl.appendChild(document.createElement("hr"));return}
+    if(it.pal){const g=document.createElement("div");g.className="pal";
+      it.pal.forEach(col=>{const b=document.createElement("button");b.type="button";b.style.background=col;b.title=col;b.onclick=()=>{closeMenu();it.fn(col)};g.appendChild(b)});
+      menuEl.appendChild(g);return}
+    const b=document.createElement("button");b.type="button";b.className="mi";
+    b.innerHTML=(it.sw?`<span class="sw2" style="background:${it.sw}"></span>`:"")+it.t;
+    b.onclick=()=>{closeMenu();it.fn()};menuEl.appendChild(b);
+  });
+  menuEl.style.display="block";
+  const r=btn.getBoundingClientRect(),w=menuEl.offsetWidth;
+  menuEl.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+"px";
+  menuEl.style.top=(r.bottom+4)+"px";
+}
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu"))closeMenu()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+function ask(title,def,cb){
+  const d=document.getElementById("dlg");
+  d.innerHTML=`<div class="dlgbox"><h3>${title}</h3><input id="dv" type="number" value="${def}"><div><button class="p" id="dok" type="button">OK</button><button id="dno" type="button">Abbrechen</button></div></div>`;
+  d.style.display="grid";const i=document.getElementById("dv");i.focus();i.select();
+  const close=()=>d.style.display="none",go=()=>{const v=parseFloat(i.value.replace(",","."));close();if(!isNaN(v))cb(v)};
+  document.getElementById("dok").onclick=go;document.getElementById("dno").onclick=close;
+  i.onkeydown=e=>{if(e.key==="Enter")go();if(e.key==="Escape")close()};
+}
+const MENUS={
+ font:()=>FONTS.map(f=>({t:f,fn:()=>run("font",()=>setP("ff",f,"Schriftart: "+f))})),
+ size:()=>SIZES.map(n=>({t:String(n),fn:()=>run("size",()=>setP("fs",n,"Schriftgrad: "+n))})),
+ border:()=>[
+  {t:"Alle Rahmenlinien",fn:()=>run("border",()=>bdr("all"))},{t:"Rahmenlinien außen",fn:()=>run("border",()=>bdr("outer"))},
+  {t:"Untere Rahmenlinie",fn:()=>run("border",()=>bdr("bottom"))},{t:"Obere Rahmenlinie",fn:()=>run("border",()=>bdr("top"))},
+  {sep:1},{t:"Kein Rahmen",fn:()=>run("border",()=>bdr("none"))}],
+ fill:()=>[{t:"Keine Füllung",fn:()=>run("fill",()=>clrP("bg","Füllung entfernt"))},{sep:1},
+  {pal:COLORS,fn:c=>{fillC=c;run("fill",()=>setP("bg",c,"Füllfarbe angewendet"))}}],
+ fcolor:()=>[{t:"Automatisch (Schwarz)",fn:()=>run("fcolor",()=>clrP("fc","Schriftfarbe zurückgesetzt"))},{sep:1},
+  {pal:COLORS,fn:c=>{fcC=c;run("fcolor",()=>setP("fc",c,"Schriftfarbe angewendet"))}}],
+ nf:()=>Object.keys(NFN).map(k=>({t:NFN[k],fn:()=>run("nf",()=>nfSet(k))})),
+ paste:()=>[{t:"Einfügen",fn:()=>run("paste",()=>paste("all"))},{t:"Nur Werte einfügen",fn:()=>run("paste",()=>paste("val"))},{t:"Nur Formatierung einfügen",fn:()=>run("paste",()=>paste("fmt"))}],
+ cf:()=>[
+  {t:"Größer als …",fn:()=>ask("Zahlen hervorheben, die größer sind als:",80,v=>run("cf",()=>cfAdd("gt",v)))},
+  {t:"Kleiner als …",fn:()=>ask("Zahlen hervorheben, die kleiner sind als:",50,v=>run("cf",()=>cfAdd("lt",v)))},
+  {t:"Datenbalken",fn:()=>run("cf",()=>cfAdd("bar",0))},{sep:1},
+  {t:"Regeln der Markierung löschen",fn:()=>run("cf",cfClear)}],
+ table:()=>[
+  {t:"Grün",sw:"#217346",fn:()=>run("table",()=>tableStyle("#217346","#e2efda"))},
+  {t:"Blau",sw:"#2f5597",fn:()=>run("table",()=>tableStyle("#2f5597","#d9e2f3"))},
+  {t:"Grau",sw:"#595959",fn:()=>run("table",()=>tableStyle("#595959","#ededed"))}],
+ styles:()=>[
+  {t:"Gut",sw:"#c6efce",fn:()=>run("styles",()=>cellStyle({bg:"#c6efce",fc:"#006100"},"Vorlage „Gut“"))},
+  {t:"Schlecht",sw:"#ffc7ce",fn:()=>run("styles",()=>cellStyle({bg:"#ffc7ce",fc:"#9c0006"},"Vorlage „Schlecht“"))},
+  {t:"Neutral",sw:"#ffeb9c",fn:()=>run("styles",()=>cellStyle({bg:"#ffeb9c",fc:"#9c5700"},"Vorlage „Neutral“"))},
+  {t:"Überschrift 1",fn:()=>run("styles",()=>cellStyle({b:true,fs:16,fc:"#44546a",bd:"b"},"Vorlage „Überschrift 1“"))},
+  {sep:1},{t:"Standard (Formatvorlage entfernen)",fn:()=>run("styles",()=>cellStyle({},"Vorlage „Standard“"))}],
+ cells:()=>[
+  {t:"Zeilen oberhalb einfügen",fn:()=>run("rowsop",insRows)},{t:"Zeilen löschen",fn:()=>run("rowsop",delRows)},{sep:1},
+  {t:"Zeilenhöhe vergrößern",fn:()=>run("rowsop",()=>rowH(true))},{t:"Zeilenhöhe zurücksetzen",fn:()=>run("rowsop",()=>rowH(false))}],
+ edit:()=>[
+  {t:"Σ Summe",fn:()=>run("sum",()=>autoFn("SUMME"))},{t:"Mittelwert",fn:()=>run("sum",()=>autoFn("MITTELWERT"))},
+  {t:"Anzahl",fn:()=>run("sum",()=>autoFn("ANZAHL"))},{t:"Max",fn:()=>run("sum",()=>autoFn("MAX"))},{t:"Min",fn:()=>run("sum",()=>autoFn("MIN"))},{sep:1},
+  {t:"Sortieren A bis Z",fn:()=>run("sort",()=>sortRows(true))},{t:"Sortieren Z bis A",fn:()=>run("sort",()=>sortRows(false))},{sep:1},
+  {t:"Inhalte löschen",fn:()=>run("clear",()=>clearOp("val"))},{t:"Formate löschen",fn:()=>run("clear",()=>clearOp("fmt"))},{t:"Alles löschen",fn:()=>run("clear",()=>clearOp("all"))}]
+};
+
+/* ---------- Erklärkarte ---------- */
+function explain(k,res){
+  curTool=k;
+  const name=ACT_TT[k], i=INFO[k], T=null;
+  const el=document.querySelector('[data-tt="'+name+'"]');
+  const g=el?el.closest(".group").querySelector(".gname").textContent:"Start";
+  const where=i?i.where:`Register <b>Start</b> → Gruppe <b>${g}</b> → <b>${name}</b>.`;
+  const what=i?i.what:DESC[name];
+  const resT=i?i.res:(res.text||(res.done?"Die markierten Zellen haben sich verändert.":""));
+  box.className="";
+  box.innerHTML=`<div class="exp"><h3>${i?i.t:name} ${res.done&&res.on===false?"<small style='font-weight:400;color:var(--muted)'>(ausgeschaltet)</small>":""}</h3>
+   ${res.msg?`<div class="warn">⚠️ ${res.msg}</div>`:""}${res.info?`<div class="tipbox">ℹ️ ${res.info}</div>`:""}
+   <div class="step"><div class="n">1</div><div><h4>Wo finde ich das Werkzeug?</h4><p>${where}</p><button class="show" data-tt="${name}" type="button">Zeig mir das Werkzeug im Menüband</button></div></div>
+   <div class="step"><div class="n">2</div><div><h4>Was bewirkt es?</h4><p>${what}</p></div></div>
+   ${res.done||resT?`<div class="step"><div class="n">3</div><div><h4>Das Ergebnis an der Tabelle</h4>${resT?`<p>${resT}</p>`:""}${res.done?`<p class="applied">Angewendet auf: <b>${res.label}</b></p>`:""}</div></div>`:""}
+   ${i&&i.tip?`<div class="tipbox">💡 ${i.tip}</div>`:""}
+   ${T?`<div class="task"><b>🎯 Aufgabe:</b> ${T.short} und klicke dann auf <b>${T.tool}</b>.<br><button class="mark" data-m="${k}" type="button">Bereich für mich markieren</button><span class="ts" id="ts"></span></div>`:""}</div>`;
+  render(res.done&&res.on!==false&&res.ids?res.ids:null);
+}
+function showIntro(pre){
+  curTool=null;box.className="intro";
+  box.innerHTML=`<p><b>${pre||"Willkommen im Labor!"}</b></p>
+   <p>So geht’s: <b>1.</b> Markiere Zellen in der Tabelle. Ziehe dazu mit gedrückter Maustaste, nutze <kbd>Umschalt</kbd> + Klick für zusammenhängende Bereiche, <kbd>Strg</kbd> + Klick für getrennte Bereiche oder klicke auf Spalten- und Zeilenköpfe. <b>2.</b> Klicke oben im Menüband auf ein Werkzeug. Es wirkt nur auf die markierten Zellen. <b>3.</b> Hier steht, was passiert ist und wo du das Werkzeug findest.</p>
+   <p>Fett, Kursiv, Rahmen und Co. schaltest du mit einem zweiten Klick wieder aus. Mit ↶ oben links machst du Schritte rückgängig. Die Aufgaben links hakt das Labor automatisch ab.</p>`;
+}
+function pulse(b){b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse")}
+
+/* ---------- Tooltips ---------- */
+const tip=document.getElementById("tip");
+function showTip(el){
+  const t=el.dataset.tt;tip.innerHTML="<b>"+t+"</b>"+(DESC[t]||"");tip.style.display="block";
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth;
+  tip.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+"px";tip.style.top=(r.bottom+6)+"px";
+}
+function hideTip(){tip.style.display="none"}
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tt]");el&&!e.target.closest("#menu")?showTip(el):hideTip()});
+document.addEventListener("focusin",e=>{const el=e.target.closest("[data-tt]");el?showTip(el):hideTip()});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("scroll",hideTip,true);
+
+/* ---------- Ereignisse ---------- */
+document.getElementById("ribbon").addEventListener("click",e=>{
+  const b=e.target.closest("[data-f],[data-menu]");if(!b)return;
+  hideTip();
+  if(b.dataset.f)act(b.dataset.f);else openMenu(b,MENUS[b.dataset.menu]());
+});
+document.querySelectorAll(".qa").forEach(b=>b.addEventListener("click",()=>{const q=b.dataset.q;q==="undo"?undo():q==="redo"?redo():toast("Speichern ist im Lernlabor nicht nötig.")}));
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".show"),m=e.target.closest(".mark");let b=null;
+  if(s)b=document.querySelector('[data-tt="'+s.dataset.tt+'"]');
+  if(m){const T=TASK[m.dataset.m];extra=[];A={r:T.r1,c:T.c1};F={r:T.r2,c:T.c2};render();b=document.querySelector('[data-tt="'+ACT_TT[m.dataset.m]+'"]')}
+  if(b){b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});pulse(b)}
+});
+function target(el){
+  const td=el.closest("td");if(td)return{m:"cell",r:+td.dataset.r,c:+td.dataset.c};
+  const th=el.closest("th");if(!th)return null;
+  if(th.dataset.col!==undefined)return{m:"col",c:+th.dataset.col};
+  if(th.dataset.row!==undefined)return{m:"row",r:+th.dataset.row};
+  return{m:"all"};
+}
+function setSel(t,ext){
+  const n=rows.length-1;
+  if(t.m==="cell"){if(!ext)A={r:t.r,c:t.c};F={r:t.r,c:t.c}}
+  else if(t.m==="col"){if(!ext)A={r:0,c:t.c};F={r:n,c:t.c}}
+  else if(t.m==="row"){if(!ext)A={r:t.r,c:0};F={r:t.r,c:NC-1}}
+  else{A={r:0,c:0};F={r:n,c:NC-1}}
+}
+sheet.addEventListener("pointerdown",e=>{
+  if(e.button)return;const t=target(e.target);if(!t)return;
+  const ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl&&!e.shiftKey)extra.push(rng());else if(!e.shiftKey)extra=[];
+  setSel(t,e.shiftKey);drag=t.m;render();
+});
+sheet.addEventListener("dblclick",()=>{val.focus();val.select()});
+document.addEventListener("pointermove",e=>{
+  if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
+  const t=target(el);if(!t||t.m!==drag)return;
+  const old=F.r+","+F.c;setSel(t,true);if(F.r+","+F.c!==old)render();
+});
+document.addEventListener("pointerup",()=>{
+  if(drag&&fp){const f=fp;fp=null;run("fp",()=>{const R=rng();cells(R).forEach(([r,c])=>{rows[r].c[c].s=clone(f)});return okR(R,"Das Format wurde übertragen.")})}
+  drag=null;
+});
+document.querySelector(".wrap").addEventListener("keydown",e=>{
+  const k=e.key,ctrl=e.ctrlKey||e.metaKey;
+  if(ctrl){
+    const m={c:"copy",x:"cut",v:"paste",z:"undo",y:"redo"}[k.toLowerCase()];if(!m)return;
+    e.preventDefault();if(m==="undo")return undo();if(m==="redo")return redo();return act(m);
+  }
+  if(k==="Delete"||k==="Backspace"){e.preventDefault();run("clear",()=>clearOp("val"));return}
+  const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(d){
+    e.preventDefault();const P=e.shiftKey?F:A,r=Math.min(rows.length-1,Math.max(0,P.r+d[0])),c=Math.min(NC-1,Math.max(0,P.c+d[1]));
+    if(e.shiftKey)F={r,c};else{extra=[];A={r,c};F={r,c}}render();return;
+  }
+  if(k==="F2"||k==="Enter"){val.focus();val.select();return}
+  if(k.length===1&&!e.altKey){e.preventDefault();val.focus();val.value=k}
+});
+/* Bearbeitungsleiste: Inhalt ändern */
+val.addEventListener("focus",()=>{editRC={r:A.r,c:visC(A.r,A.c)};editOrig=val.value});
+val.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();const r=editRC?editRC.r:A.r;val.blur();
+    A={r:Math.min(rows.length-1,r+(e.key==="Enter"?1:0)),c:e.key==="Tab"?Math.min(NC-1,A.c+1):A.c};F={r:A.r,c:A.c};render();document.querySelector(".wrap").focus()}
+  if(e.key==="Escape"){val.value=editOrig;val.blur();render();document.querySelector(".wrap").focus()}
+});
+val.addEventListener("change",()=>{
+  if(!editRC)return;const rc=editRC,txt=val.value;
+  mutate(()=>{
+    const x=rows[rc.r].c[rc.c];
+    if(txt.trim().startsWith("=")){x.f=txt.trim();x.v=""}
+    else{delete x.f;const t=txt.trim().replace(",",".");x.v=(t!==""&&/^-?\d+(\.\d+)?$/.test(t))?+t:txt}
+  });
+  render();
+});
+function fullReset(){
+  rows=initRows();cf=[];hist=[];fut=[];clip=null;clipR=null;fp=null;extra=[];fillC="#92d050";fcC="#e00000";
+  A={r:2,c:0};F={r:2,c:0};prevDone={};allShown=false;showIntro("Alles wieder auf Anfang.");render();
+}
+document.getElementById("reset").addEventListener("click",fullReset);
+document.getElementById("restart").addEventListener("click",fullReset);
+document.querySelectorAll(".tabs span:not(.on)").forEach(t=>t.addEventListener("click",()=>toast("Im Lernlabor ist nur das Register „Start“ aktiv.")));
+document.querySelector(".stab.plus").addEventListener("click",()=>toast("Im Lernlabor gibt es nur ein Tabellenblatt."));
+buildTasks();showIntro();render();
+</script>
+</body>
+</html>
